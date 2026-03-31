@@ -1,0 +1,658 @@
+/* ═══════════════════════════════════════════════════════════
+   Jodayn - Qiyas Compliance Wiki
+   Brand: Teal #32807A | Green #96C269 | Dark #040A09
+   Font: IBM Plex Sans Arabic
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Brand Colors ── */
+:root {
+  --vp-c-brand-1: #32807A;
+  --vp-c-brand-2: #2a6e69;
+  --vp-c-brand-3: #236058;
+  --vp-c-brand-soft: rgba(50, 128, 122, 0.12);
+
+  --vp-c-tip-1: #32807A;
+  --vp-c-tip-2: rgba(50, 128, 122, 0.16);
+  --vp-c-tip-3: rgba(50, 128, 122, 0.12);
+  --vp-c-tip-soft: rgba(50, 128, 122, 0.06);
+
+  --jodayn-teal: #32807A;
+  --jodayn-green: #96C269;
+  --jodayn-dark: #040A09;
+  --jodayn-accent: #0968FE;
+  --jodayn-gradient: linear-gradient(135deg, #32807A 0%, #96C269 100%);
+
+  --vp-font-family-base: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+  --vp-font-family-mono: 'IBM Plex Mono', 'Fira Code', monospace;
+
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(135deg, #32807A 0%, #96C269 100%);
+  --vp-home-hero-image-background-image: linear-gradient(135deg, rgba(50, 128, 122, 0.3) 0%, rgba(150, 194, 105, 0.3) 100%);
+  --vp-home-hero-image-filter: blur(56px);
+
+  --vp-button-brand-border: transparent;
+  --vp-button-brand-text: #fff;
+  --vp-button-brand-bg: #32807A;
+  --vp-button-brand-hover-border: transparent;
+  --vp-button-brand-hover-text: #fff;
+  --vp-button-brand-hover-bg: #2a6e69;
+  --vp-button-brand-active-border: transparent;
+  --vp-button-brand-active-text: #fff;
+  --vp-button-brand-active-bg: #236058;
+
+  --vp-button-alt-border: #e5e6e6;
+  --vp-button-alt-text: #32807A;
+  --vp-button-alt-bg: rgba(50, 128, 122, 0.06);
+  --vp-button-alt-hover-border: #32807A;
+  --vp-button-alt-hover-text: #32807A;
+  --vp-button-alt-hover-bg: rgba(50, 128, 122, 0.1);
+}
+
+.dark {
+  --vp-c-brand-1: #4db8b0;
+  --vp-c-brand-2: #32807A;
+  --vp-c-brand-3: #96C269;
+  --vp-c-brand-soft: rgba(77, 184, 176, 0.14);
+
+  --vp-button-brand-bg: #32807A;
+  --vp-button-brand-hover-bg: #3d9a93;
+  --vp-button-brand-active-bg: #2a6e69;
+
+  --vp-button-alt-text: #4db8b0;
+  --vp-button-alt-bg: rgba(50, 128, 122, 0.12);
+  --vp-button-alt-hover-border: #4db8b0;
+  --vp-button-alt-hover-text: #4db8b0;
+}
+
+/* ══════════════════════════════════════════════
+   RTL Strategy: Keep LTR layout, RTL text only
+   VitePress layout uses flexbox which breaks with
+   direction:rtl on html. So we keep the structural
+   layout LTR and flip only text/content elements.
+   Then we manually reposition sidebar to RIGHT.
+   ══════════════════════════════════════════════ */
+
+html {
+  direction: ltr; /* Keep LTR for VitePress flex layout */
+}
+
+body {
+  font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+}
+
+/* ══════════════════════════════════════════════
+   NAVBAR: Logo right, search left
+   ══════════════════════════════════════════════ */
+
+.VPNavBar .wrapper {
+  direction: rtl;
+}
+
+.VPNavBar .container {
+  direction: rtl;
+}
+
+/* Title/logo: on sidebar pages VitePress locks title to sidebar-width on LEFT.
+   We need it on the RIGHT instead. */
+.VPNavBarTitle {
+  direction: rtl;
+}
+
+.VPNavBarTitle .title {
+  gap: 12px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+/* ── Sidebar pages: unify navbar to match home page ── */
+@media (min-width: 960px) {
+  /* Kill the special sidebar-aware title positioning entirely */
+  .VPNavBar.has-sidebar .wrapper .container > .title {
+    position: relative !important;
+    left: unset !important;
+    right: unset !important;
+    width: auto !important;
+    padding: 0 !important;
+  }
+
+  .VPNavBarTitle.has-sidebar {
+    position: relative !important;
+    left: unset !important;
+    right: unset !important;
+    width: auto !important;
+    padding-right: 24px !important;
+    padding-left: 0 !important;
+  }
+
+  /* Kill curtain (gray background behind title) */
+  .VPNavBar.has-sidebar .curtain {
+    display: none !important;
+  }
+
+  /* Content body: full width, same as home page */
+  .VPNavBar.has-sidebar .content-body {
+    padding-left: 32px !important;
+    padding-right: 0 !important;
+    flex-direction: row-reverse !important;
+  }
+
+  /* The content wrapper should span full width */
+  .VPNavBar.has-sidebar .content {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+}
+
+/* Nav menu links */
+.VPNavBarMenu {
+  direction: rtl;
+}
+
+/* Search */
+.VPNavBarSearch {
+  direction: ltr;
+}
+
+/* Appearance toggle */
+.VPNavBarAppearance {
+  direction: ltr;
+}
+
+/* Home navbar: same row-reverse */
+.VPNavBar:not(.has-sidebar) .content-body {
+  flex-direction: row-reverse !important;
+  padding-left: 32px !important;
+}
+
+/* ══════════════════════════════════════════════
+   DESKTOP LAYOUT: Sidebar right, content left
+   ══════════════════════════════════════════════ */
+@media (min-width: 960px) {
+  /* Sidebar: right side */
+  .VPSidebar {
+    left: unset !important;
+    right: 0 !important;
+    border-right: none !important;
+    border-left: 1px solid var(--vp-c-divider) !important;
+    z-index: 1 !important; /* Below navbar */
+  }
+
+  /* Ensure navbar sits above sidebar with white background */
+  .VPNav {
+    z-index: 30 !important;
+    background: var(--vp-c-bg) !important;
+  }
+
+  .VPNavBar {
+    background: var(--vp-c-bg) !important;
+  }
+
+  /* Content: pad from right */
+  .VPContent.has-sidebar {
+    padding-left: 0 !important;
+    padding-right: var(--vp-sidebar-width, 272px) !important;
+  }
+
+  /* Doc container: reverse so TOC goes left, content right */
+  .VPDoc > .container {
+    flex-direction: row-reverse !important;
+  }
+
+  .VPDoc .aside {
+    padding-left: 32px !important;
+    padding-right: 0 !important;
+  }
+}
+
+/* 1440+ wide screen */
+@media (min-width: 1440px) {
+  .VPContent.has-sidebar {
+    padding-right: calc((100vw - var(--vp-layout-max-width, 1440px)) / 2 + var(--vp-sidebar-width, 272px)) !important;
+    padding-left: calc((100vw - var(--vp-layout-max-width, 1440px)) / 2) !important;
+  }
+}
+
+/* ══════════════════════════════════════════════
+   TEXT CONTENT: All RTL
+   ══════════════════════════════════════════════ */
+
+/* Sidebar text */
+.VPSidebar,
+.VPSidebar nav,
+.VPSidebar .group,
+.VPSidebar .item,
+.VPSidebar a {
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+/* Doc content */
+.vp-doc,
+.vp-doc h1, .vp-doc h2, .vp-doc h3, .vp-doc h4,
+.vp-doc p, .vp-doc li, .vp-doc td, .vp-doc th,
+.vp-doc blockquote,
+.vp-doc .custom-block {
+  direction: rtl;
+  text-align: right;
+}
+
+/* TOC aside */
+.VPDocAsideOutline {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Hero section */
+.VPHero {
+  direction: rtl;
+}
+
+.VPHero .main {
+  text-align: right;
+}
+
+.VPHero .actions {
+  justify-content: flex-start;
+}
+
+/* Feature cards */
+.VPFeatures {
+  direction: rtl;
+}
+
+.VPFeature {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Footer */
+.VPFooter {
+  direction: rtl;
+}
+
+/* Prev/Next pager */
+.pager {
+  direction: rtl;
+}
+
+.pager-link {
+  direction: rtl;
+  text-align: right;
+}
+
+/* ══════════════════════════════════════════════
+   MOBILE
+   ══════════════════════════════════════════════ */
+@media (max-width: 959px) {
+  .VPSidebar {
+    left: unset !important;
+    right: 0 !important;
+    border-left: 1px solid var(--vp-c-divider) !important;
+    border-right: none !important;
+  }
+
+  .VPContent {
+    padding-right: 0 !important;
+  }
+
+  /* Navbar mobile: keep RTL */
+  .VPNavBar .wrapper {
+    direction: rtl;
+  }
+
+  /* Mobile local nav (breadcrumb bar) */
+  .VPLocalNav {
+    direction: rtl;
+  }
+}
+
+/* ── Navbar ── */
+.VPNavBar .title {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* ── Content Area ── */
+.vp-doc {
+  direction: rtl;
+}
+
+.vp-doc h1 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: var(--jodayn-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.vp-doc h2 {
+  font-weight: 600;
+  padding-bottom: 0.6em;
+  border-bottom: 2px solid rgba(50, 128, 122, 0.15);
+}
+
+.vp-doc h3 {
+  font-weight: 600;
+  color: var(--jodayn-teal);
+}
+
+/* ── Lists RTL ── */
+.vp-doc ul,
+.vp-doc ol {
+  direction: rtl;
+  text-align: right;
+  padding-right: 1.25rem;
+  padding-left: 0;
+}
+
+.vp-doc ul li,
+.vp-doc ol li {
+  direction: rtl;
+  text-align: right;
+}
+
+.vp-doc ul li::marker,
+.vp-doc ol li::marker {
+  unicode-bidi: plaintext;
+}
+
+/* ── Images ── */
+.vp-doc img {
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(4, 10, 9, 0.08), 0 1px 4px rgba(4, 10, 9, 0.04);
+  border: 1px solid rgba(50, 128, 122, 0.1);
+  margin: 1.5rem 0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  max-width: 100%;
+  height: auto !important;
+  object-fit: contain;
+  width: auto;
+}
+
+.vp-doc img:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(4, 10, 9, 0.12), 0 2px 8px rgba(4, 10, 9, 0.06);
+}
+
+.dark .vp-doc img {
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3), 0 1px 4px rgba(0, 0, 0, 0.2);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* ── Tables ── */
+.vp-doc table {
+  direction: rtl;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(50, 128, 122, 0.15);
+}
+
+.vp-doc th {
+  background: rgba(50, 128, 122, 0.08);
+  font-weight: 600;
+  text-align: right;
+  color: var(--jodayn-teal);
+}
+
+.vp-doc td {
+  text-align: right;
+}
+
+.vp-doc tr:nth-child(even) {
+  background: rgba(50, 128, 122, 0.03);
+}
+
+/* ── Custom Containers / Callouts ── */
+.vp-doc .custom-block {
+  direction: rtl;
+  text-align: right;
+  border-radius: 12px;
+}
+
+.vp-doc .custom-block.tip {
+  border-color: var(--jodayn-teal);
+  background: rgba(50, 128, 122, 0.06);
+}
+
+.vp-doc .custom-block.info {
+  border-color: var(--jodayn-accent);
+}
+
+.vp-doc .custom-block.warning {
+  border-color: #e6a23c;
+}
+
+.vp-doc .custom-block.danger {
+  border-color: #e74c3c;
+}
+
+/* ── Horizontal Rules ── */
+.vp-doc hr {
+  border: none;
+  height: 2px;
+  background: linear-gradient(to left, var(--jodayn-teal), transparent);
+  margin: 2.5rem 0;
+  border-radius: 2px;
+}
+
+/* ── Ordered list numbers ── */
+.vp-doc ol {
+  counter-reset: list-counter;
+  list-style: none;
+  padding-right: 0;
+}
+
+.vp-doc ol > li {
+  counter-increment: list-counter;
+  position: relative;
+  padding-right: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.vp-doc ol > li::before {
+  content: counter(list-counter);
+  position: absolute;
+  right: 0;
+  top: 0.15em;
+  width: 1.6rem;
+  height: 1.6rem;
+  background: rgba(50, 128, 122, 0.1);
+  color: var(--jodayn-teal);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* ── Bullet Lists ── */
+.vp-doc ul {
+  list-style: none;
+  padding-right: 0;
+}
+
+.vp-doc ul > li {
+  position: relative;
+  padding-right: 1.5rem;
+}
+
+.vp-doc ul > li::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0.65em;
+  width: 6px;
+  height: 6px;
+  background: var(--jodayn-teal);
+  border-radius: 50%;
+}
+
+/* ── Code blocks ── */
+.vp-doc div[class*='language-'] {
+  direction: ltr;
+  text-align: left;
+  border-radius: 12px;
+}
+
+/* ── Hero section ── */
+.VPHero .name {
+  font-weight: 700 !important;
+}
+
+.VPHero .text {
+  font-weight: 500;
+}
+
+.VPHero .tagline {
+  font-size: 1.15rem;
+  line-height: 1.8;
+}
+
+/* ── Feature cards ── */
+.VPFeature {
+  border-radius: 16px !important;
+  border: 1px solid rgba(50, 128, 122, 0.1) !important;
+  transition: all 0.3s ease !important;
+  text-align: right;
+}
+
+.VPFeature:hover {
+  border-color: rgba(50, 128, 122, 0.3) !important;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(50, 128, 122, 0.1);
+}
+
+.VPFeature .title {
+  font-weight: 700;
+  color: var(--jodayn-teal);
+}
+
+.VPFeature .details {
+  direction: rtl;
+  text-align: right;
+  line-height: 1.8;
+}
+
+/* ── Prev/Next links ── */
+.pager-link .title {
+  direction: rtl;
+}
+
+.pager-link .desc {
+  direction: rtl;
+}
+
+/* ── Search ── */
+.VPNavBarSearch {
+  direction: ltr;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(50, 128, 122, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(50, 128, 122, 0.4);
+}
+
+/* ── Badge Component ── */
+.role-badge {
+  display: inline-block;
+  padding: 0.3rem 1rem;
+  border-radius: 100px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.role-badge.main-supervisor {
+  background: linear-gradient(135deg, rgba(50, 128, 122, 0.12), rgba(150, 194, 105, 0.12));
+  color: #32807A;
+  border: 1px solid rgba(50, 128, 122, 0.2);
+}
+
+.role-badge.regular-supervisor {
+  background: rgba(9, 104, 254, 0.08);
+  color: #0968FE;
+  border: 1px solid rgba(9, 104, 254, 0.2);
+}
+
+.role-badge.department-manager {
+  background: rgba(150, 194, 105, 0.12);
+  color: #5a8c2a;
+  border: 1px solid rgba(150, 194, 105, 0.3);
+}
+
+.role-badge.auditor {
+  background: rgba(233, 150, 50, 0.1);
+  color: #b87320;
+  border: 1px solid rgba(233, 150, 50, 0.25);
+}
+
+.role-badge.employee {
+  background: rgba(168, 85, 247, 0.08);
+  color: #8b5cf6;
+  border: 1px solid rgba(168, 85, 247, 0.2);
+}
+
+.dark .role-badge.main-supervisor {
+  background: rgba(50, 128, 122, 0.2);
+  color: #4db8b0;
+}
+
+.dark .role-badge.regular-supervisor {
+  background: rgba(9, 104, 254, 0.15);
+  color: #5b9bff;
+}
+
+.dark .role-badge.department-manager {
+  background: rgba(150, 194, 105, 0.15);
+  color: #96C269;
+}
+
+.dark .role-badge.auditor {
+  background: rgba(233, 150, 50, 0.15);
+  color: #e9a64c;
+}
+
+.dark .role-badge.employee {
+  background: rgba(168, 85, 247, 0.15);
+  color: #b088f9;
+}
+
+/* ── Smooth page transitions ── */
+.VPContent {
+  transition: opacity 0.2s ease;
+}
+
+/* ── Footer ── */
+.VPFooter {
+  direction: rtl;
+  text-align: center;
+}
+
+/* ── Mobile responsive RTL ── */
+@media (max-width: 768px) {
+  .vp-doc ol > li {
+    padding-right: 2rem;
+  }
+
+  .vp-doc ol > li::before {
+    width: 1.4rem;
+    height: 1.4rem;
+    font-size: 0.75rem;
+  }
+}
